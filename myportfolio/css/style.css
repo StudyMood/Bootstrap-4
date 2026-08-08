@@ -1,0 +1,22 @@
+ 
+.main-btn{
+    display: inline-block;
+    border-radius: 50px;
+    transition: all .4s ease-in-out;
+    padding: 10px 27px;
+    background-color: transparent;
+    border: 2px solid grey;
+    color: grey;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+.main-btn:hover{
+    background-color:#fd4766;;
+     border-color:#fd4766;
+     color:white;
+}
+a{
+    text-decoration: none;
+}

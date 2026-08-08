@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Teacher ID Card</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- html2canvas + jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    body {
+      background: #f0f2f5;
+      font-family: 'Poppins', sans-serif;
+    }
+    .id-card {
+      width: 300px;
+      height: 450px;
+      border-radius: 15px;
+      overflow: hidden;
+      background: #fff;
+      margin: auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: all 0.4s ease;
+      position: relative;
+    }
+    .id-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+    .card-header {
+      background-color: #004080;
+      color: #fff;
+      text-align: center;
+      padding: 12px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+    }
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid #004080;
+      object-fit: cover;
+      margin: 15px auto;
+      display: block;
+    }
+    .school-logo {
+      width: 60px;
+      position: absolute;
+      top: 10px;
+      left: 10px;
+    }
+    .teacher-name {
+      font-weight: 700;
+      font-size: 18px;
+      background: linear-gradient(45deg, #ff6600, #ffcc00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: background 0.5s ease;
+    }
+    .id-card:hover .teacher-name {
+      background: linear-gradient(45deg, #00c6ff, #0072ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .designation { font-size: 14px; color: #555; }
+    .department  { font-size: 13px; color: #777; }
+
+    /* QR area (div) size so layout fixed before JS renders */
+    #qrcode {
+      width: 80px;
+      height: 80px;
+      margin: 10px auto 0;
+    }
+    .qr-note {
+      font-size: 12px;
+      color: #6c757d;
+    }
+
+    .info {
+      font-size: 14px;
+      padding: 8px 15px;
+      color: #444;
+    }
+    .info p { margin-bottom: 5px; }
+
+    .signature {
+      width: 120px;
+      border-top: 1px solid #000;
+      text-align: center;
+      font-size: 12px;
+      margin: 24px auto 0;
+      color: #333;
+    }
+
+    /* Sequential animation for info lines */
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .info p { opacity: 0; animation: fadeSlideUp 0.6s ease forwards; }
+    .info p:nth-child(1) { animation-delay: 0.2s; }
+    .info p:nth-child(2) { animation-delay: 0.4s; }
+    .info p:nth-child(3) { animation-delay: 0.6s; }
+    .info p:nth-child(4) { animation-delay: 0.8s; }
+    .info p:nth-child(5) { animation-delay: 1s; }
+
+    /* Buttons */
+    .btn-download {
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container py-5">
+  <div class="row g-4 justify-content-center">
+
+    <!-- FRONT SIDE -->
+    <div class="col-md-4">
+      <div id="card-front" class="id-card position-relative">
+        <img src="imgs/logo.png" alt="Logo" class="school-logo" />
+        <div class="card-header">
+          <h5 class="ms-5 mb-0">mmit hariharpur gkp</h5>
+        </div>
+
+        <img src="imgs/teacher-photo.jpg" alt="Teacher Photo" class="profile-pic" />
+
+        <div class="text-center">
+          <h6 class="teacher-name mb-1">Mr. Pranav Bharti</h6>
+          <p class="designation mb-1">Java</p>
+          <p class="department mb-2">Department of Science</p>
+        </div>
+
+        <!-- QR generated here -->
+        <div id="qrcode"></div>
+        <p class="text-center qr-note mb-0">Scan for details</p>
+      </div>
+    </div>
+
+    <!-- BACK SIDE -->
+    <div class="col-md-4">
+      <div id="card-back" class="id-card position-relative">
+        <img src="imgs/logo.png" alt="Logo" class="school-logo" />
+        <div class="card-header">
+          <h5 class="ms-5 mb-0">Teacher Information</h5>
+        </div>
+
+        <div class="info p-4">
+          <p><strong>Blood Group:</strong> O+</p>
+          <p><strong>Contact:</strong> +91- 9140979205</p>
+          <p><strong>Email:</strong> mmitgorakhpur@gmail.com</p>
+          <p><strong>Joining Date:</strong> 01 Jan 2020</p>
+          <p><strong>Address:</strong> hariharpur khajani-273212</p>
+        </div>
+
+        <div class="text-center">
+          <div class="signature">Principal</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Download buttons -->
+  <div class="text-center mt-4 d-flex gap-2 justify-content-center flex-wrap">
+    <button class="btn-download bg-success" onclick="downloadOne('card-front', 'teacher-id-front.pdf')">
+      Download Front
+    </button>
+    <button class="btn-download bg-primary" onclick="downloadOne('card-back', 'teacher-id-back.pdf')">
+      Download Back
+    </button>
+    <button class="btn-download bg-dark" onclick="downloadBoth()">
+      Download Both (2 pages)
+    </button>
+  </div>
+</div>
+
+<script>
+  // ====== 1) Generate QR Code (Front side) ======
+  // Yahan apna actual profile URL daalo:
+  const PROFILE_URL = "https://example.com/teacher-profile/pranav-bharti";
+
+  // QR code container: #qrcode
+  new QRCode(document.getElementById("qrcode"), {
+    text: PROFILE_URL,
+    width: 80,
+    height: 80
+  });
+
+  // ====== 2) PDF Download Helpers ======
+  async function elementToCanvas(el) {
+    // High-quality canvas render
+    return await html2canvas(el, {
+      scale: 2,           // better resolution
+      useCORS: true,      // if images allow CORS
+      backgroundColor: '#ffffff'
+    });
+  }
+
+  async function downloadOne(elementId, filename) {
+    const el = document.getElementById(elementId);
+    const canvas = await elementToCanvas(el);
+    const imgData = canvas.toDataURL("image/png");
+    const { jsPDF } = window.jspdf;
+
+    // A4 portrait
+    const pdf = new jsPDF({ unit: "pt", format: "a4" });
+    const pageW = pdf.internal.pageSize.getWidth();
+    const pageH = pdf.internal.pageSize.getHeight();
+
+    // Fit card centered on page keeping aspect ratio
+    const imgW = canvas.width;
+    const imgH = canvas.height;
+    const scale = Math.min(pageW * 0.9 / imgW, pageH * 0.9 / imgH);
+    const renderW = imgW * scale;
+    const renderH = imgH * scale;
+    const x = (pageW - renderW) / 2;
+    const y = (pageH - renderH) / 2;
+
+    pdf.addImage(imgData, "PNG", x, y, renderW, renderH);
+    pdf.save(filename);
+  }
+
+  async function downloadBoth() {
+    const front = document.getElementById("card-front");
+    const back  = document.getElementById("card-back");
+
+    const frontCanvas = await elementToCanvas(front);
+    const backCanvas  = await elementToCanvas(back);
+
+    const frontImg = frontCanvas.toDataURL("image/png");
+    const backImg  = backCanvas.toDataURL("image/png");
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ unit: "pt", format: "a4" });
+    const pageW = pdf.internal.pageSize.getWidth();
+    const pageH = pdf.internal.pageSize.getHeight();
+
+    function addCentered(imgData, canvas, isFirstPage) {
+      const imgW = canvas.width;
+      const imgH = canvas.height;
+      const scale = Math.min(pageW * 0.9 / imgW, pageH * 0.9 / imgH);
+      const renderW = imgW * scale;
+      const renderH = imgH * scale;
+      const x = (pageW - renderW) / 2;
+      const y = (pageH - renderH) / 2;
+
+      if (!isFirstPage) pdf.addPage();
+      pdf.addImage(imgData, "PNG", x, y, renderW, renderH);
+    }
+
+    addCentered(frontImg, frontCanvas, true);
+    addCentered(backImg, backCanvas, false);
+
+    pdf.save("teacher-id-both.pdf");
+  }
+</script>
+
+</body>
+</html>

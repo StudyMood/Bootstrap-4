@@ -1,0 +1,75 @@
+body{
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+     font-weight: bold;
+    background-color: rgb(140, 45, 157);
+    display: flex;
+    justify-content:center;
+    align-items:center;
+    height: 100vh;
+}
+
+h2{
+    text-align: center;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.login-container{
+    background-color:rgb(255, 196, 242);
+    padding:30px 40px;
+    box-shadow: 0 1px 20px;
+    border-radius: 20px;
+    width: 300px;
+}
+.login-container:hover{
+
+transform: scale(0.9);
+}
+.login-button{
+    width: 100%;
+    padding: 10px;
+    background-color: blue;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color:03s;
+
+
+}
+.login-button:hover{
+    background-color: darkblue;
+
+}
+.form-group{
+    margin-bottom:20px;
+}
+.form-group label{
+    display: block;
+    margin-bottom:5px;
+    color:blue;
+}
+.form-group input{
+    width: 100%;
+    padding:6px;
+    box-sizing:border-box;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+.form-group:focus{
+    border-color: #007bff;
+    outline: none;
+}
+.extra-link{
+    margin-top: 15px;
+    text-align: center;
+    font-size:17px;
+}
+.extra-link a {
+    color: #007bff;
+    text-decoration: none;
+}
+.extra-link a:hover{
+    text-decoration: underline;
+}
